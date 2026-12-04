@@ -18,22 +18,26 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/dssiqueira/n8n-nodes-cnpj-hub.git"
+    "url": "git+https://github.com/dssiqueira/n8n-nodes-cnpj-hub.git"
   },
   "engines": {
     "node": ">=20.15"
   },
   "main": "index.js",
   "scripts": {
-    "build": "npx rimraf dist && tsc && gulp build:icons",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc && gulp build:assets",
     "dev": "tsc --watch",
     "format": "prettier nodes --write",
     "lint": "eslint nodes package.json",
+    "lint:publish": "eslint nodes package.json --config .eslintrc.prepublish.js",
     "lintfix": "eslint nodes package.json --fix",
-    "prepublishOnly": "npm run build && npm run lint -c .eslintrc.prepublish.js nodes package.json"
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run lint:publish"
   },
   "files": [
-    "dist"
+    "dist/nodes",
+    "index.js"
   ],
   "n8n": {
     "n8nNodesApiVersion": 1,
@@ -42,6 +46,7 @@
     ]
   },
   "devDependencies": {
+    "@types/node": "^20.19.43",
     "@typescript-eslint/parser": "~8.32.0",
     "eslint": "^8.57.0",
     "eslint-plugin-n8n-nodes-base": "^1.16.3",

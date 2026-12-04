@@ -56,6 +56,18 @@ This node allows you to easily retrieve comprehensive company information using 
 
 ### Installation
 
+On a self-hosted n8n instance, sign in as an owner or admin:
+
+1. Open **Settings > Community Nodes > Install**.
+2. Enter `n8n-nodes-cnpj-hub` as the npm package name.
+3. Review the community package notice and select **Install**.
+
+If the node is already installed, use **Update** in the Community Nodes list when a new version is available.
+
+See the [n8n community node installation guide](https://docs.n8n.io/integrations/community-nodes/installation-and-management/gui-installation/).
+
+### Local development
+
 1. Clone this repository:
    ```bash
    git clone https://github.com/dssiqueira/n8n-nodes-cnpj-hub.git
@@ -263,8 +275,8 @@ All responses include detailed metadata:
 n8n-nodes-cnpj-hub/
 ├── nodes/
 │   └── CNPJHUB/
-│       ├── CNPJHUB.node.ts      # Main node logic
-│       ├── CNPJHUB.node.json    # Node configuration
+│       ├── Cnpjhub.node.ts      # Main node logic
+│       ├── Cnpjhub.node.json    # Node configuration
 │       └── CNPJHUB.svg          # Node icon
 ├── docs/
 │   └── README-pt.md             # Portuguese documentation
@@ -277,6 +289,10 @@ n8n-nodes-cnpj-hub/
 - Public APIs may have rate limits
 - Some APIs may be temporarily unavailable
 - Not all CNPJs may be available in all APIs
+
+## Publishing
+
+Maintainers can follow the [publishing guide](https://github.com/dssiqueira/n8n-nodes-cnpj-hub/blob/main/docs/PUBLISHING.md) to release a new version through GitHub Actions with npm trusted publishing.
 
 ## 🤝 Contributing
 
